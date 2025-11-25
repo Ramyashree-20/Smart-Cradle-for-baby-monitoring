@@ -1,0 +1,90 @@
+// templates/dashboard.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - NapNav</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+</head>
+<body>
+    <header>
+        <h1>Welcome, Parent of {{ baby_name }}!</h1>
+    </header>
+    <main class="dashboard-grid">
+        <div class="grid-item card" id="notifications-card">
+            <h2>Live Notifications</h2>
+            <div id="notifications-list"><p>No new notifications.</p></div>
+            <hr>
+            <h2>Vaccination Reminders</h2>
+            <div id="reminders-list">
+                {% for reminder in vaccination_reminders %}
+                    <p>{{ reminder }}</p>
+                {% else %}
+                    <p>No upcoming vaccination reminders.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="grid-item card" id="chatbot-card">
+            <h2>BabyBot Assistant</h2>
+            <div id="chat-window">
+                <div class="bot-message">Hello! Type a question or click the mic to talk.</div>
+            </div>
+            <div id="chat-input">
+                <input type="text" id="user-message" placeholder="Type or click the mic to talk...">
+                <button id="voice-btn" onclick="handleVoiceInput()">🎤</button>
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+
+        <div class="grid-item card" id="analysis-card">
+            <h2>Sleep Pattern Analysis</h2>
+            <div id="sleep-graph-container">
+                {{ sleep_graph|safe }}
+            </div>
+        </div>
+    </main>
+
+    <footer style="text-align: center; margin-top: 40px; padding: 20px; color: #777;">
+        <p>NapNav Smart Cradle System</p>
+        <a href="{{ url_for('performance') }}" style="color: #5c67f2;">View Model Performance Details</a>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}">
+    // This function will fetch notifications from the server
+    function fetchNotifications() {
+        fetch('/get_notifications')
+            .then(response => response.json())
+            .then(notifications => {
+                const notificationPanel = document.getElementById('notification-panel');
+                // Clear the current list
+                notificationPanel.innerHTML = ''; 
+                
+                if (notifications && notifications.length > 0) {
+                    notifications.forEach(notification => {
+                        const listItem = document.createElement('div');
+                        listItem.className = 'alert alert-info'; // Use some styling
+                        listItem.textContent = notification;
+                        notificationPanel.appendChild(listItem);
+                    });
+                } else {
+                    notificationPanel.innerHTML = '<p>No new notifications.</p>';
+                }
+            })
+            .catch(error => console.error('Error fetching notifications:', error));
+    }
+
+    // Call the function immediately when the page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        fetchNotifications();
+        
+        // And then call it again every 5 seconds (5000 milliseconds)
+        setInterval(fetchNotifications, 5000);
+    });
+</script>
+
+</body>
+</html>

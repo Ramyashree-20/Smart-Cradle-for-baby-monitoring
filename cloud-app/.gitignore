@@ -1,0 +1,30 @@
+# Python / env
+venv/
+env/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+
+# Models & large files
+*.tflite
+*.pth
+*.h5
+*.onnx
+models/
+
+# Media / logs
+*.mp3
+*.wav
+*.mp4
+sleep_log.csv
+new_images_to_log/
+
+# Node
+node_modules/
+
