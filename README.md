@@ -1,15 +1,23 @@
 🌟 Smart Cradle – AI-Based Baby Monitoring System
 
+
 An intelligent, AI-powered baby monitoring system designed to help parents monitor their baby’s sleep patterns, crying, movements, and overall well-being. The system consists of:
 
+
 ✔ A Flask cloud web application
+
 ✔ A Raspberry Pi hardware monitoring module
+
 ✔ A camera to monitor baby
+
 ✔ AI models for cry detection, sleep cycle analytics, and real-time alerts
+
 ✔ PWA support (installable web app)
+
 ✔ Integrated chatbot for baby-related queries
 
 🚀 Features
+
 🧠 AI-Based Baby Cry Detection
 
 Uses a TFLite audio classification model (YAMNet)
@@ -57,20 +65,21 @@ Date of birth
 Standard pediatric vaccine schedule
 
 🏗 Project Architecture
+
 Smart-Cradle/
 │
-├── cloud-app/               # Cloud Web Application (Flask)
-│   ├── app.py               # Main Flask backend
+├── cloud-app/              
+│   ├── app.py               
 │   ├── baby_sleep_analyzer.py
 │   ├── chatbot.py
 │   ├── model_performance.py
-│   ├── static/              # CSS, JS, Images, Service Worker
-│   ├── templates/           # HTML pages
+│   ├── static/              
+│   ├── templates/          
 │   ├── requirements.txt
-│   ├── Procfile             # For Render deployment
-│   └── yamnet.tflite        # Model files
+│   ├── Procfile             
+│   └── yamnet.tflite       
 │
-└── raspberry-pi/            # Hardware monitoring module
+└── raspberry-pi/           
     ├── live_monitor.py
     ├── baby_detect.py
     ├── camera_monitor.py
@@ -78,6 +87,7 @@ Smart-Cradle/
     └── pushover integration
 
 🛠 Technologies Used
+
 Backend
 
 Python (Flask)
@@ -121,30 +131,42 @@ Render Web Service
 GitHub
 
 ⚙️ How to Run Locally
+
 1️⃣ Clone the repo
+
 git clone https://github.com/your-username/Smart-Cradle-for-baby-monitoring.git
+
 cd Smart-Cradle-for-baby-monitoring/cloud-app
 
 2️⃣ Create and activate virtual environment
+
 python -m venv venv
+
 venv\Scripts\activate  # Windows
 
 3️⃣ Install dependencies
+
 pip install -r requirements.txt
 
 4️⃣ Run the app
+
 python app.py
 
 
 App runs at:
+
 👉 http://127.0.0.1:5000
 
 🌐 Deployed on Render
+
 https://smart-cradle-for-baby-monitoring-1.onrender.com
 
 🙌 Author
+
 Ramya Shree R
+
 AI & Machine Learning Engineer
+
 Smart IoT + Cloud + Machine Learning Applications
 
 🎉 Enjoy using the Smart Cradle Baby Monitoring System!
